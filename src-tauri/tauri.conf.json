@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TheIsle Overlay",
-  "version": "1.5.2",
-  "identifier": "io.github.mxhios.theisle-overlay",
+  "productName": "TheIsle Overlay Open",
+  "version": "1.6.0",
+  "identifier": "io.github.toantranct.theisle-overlay-open",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "TheIsle Overlay",
+        "title": "TheIsle Overlay Open",
         "url": "index.html",
         "width": 1200,
         "height": 800,
@@ -25,7 +25,7 @@
       "csp": null,
       "assetProtocol": {
         "enable": true,
-        "scope": ["$LOCALDATA/TheIsleOverlay/**"]
+        "scope": ["$LOCALDATA/TheIsleOverlayOpen/**"]
       }
     }
   },
@@ -44,7 +44,7 @@
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "targets": ["nsis"],
     "icon": [
       "icons/32x32.png",

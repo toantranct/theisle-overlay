@@ -9,10 +9,32 @@ colour zones, applied straight to the dino you are playing — all three from th
 IslePilot system, one Steam login **for every server** · bilingual VI/EN
 interface · one-click install with auto-update.
 
-**2.0.0** adds a realtime set behind the **paid Pro tier**: proximity **voice**
-over IsleVOIP, **friend positions** on the map, and your own position updating
-about twice a second (no more pressing Tab). See the "Pro / Support" tab in the
-app.
+**Free**: proximity **voice** over IsleVOIP, and your own position updating
+continuously (no more pressing Tab) — through the voice feed while in a
+channel, or through passive packet capture (Npcap) with no channel needed at
+all. The **paid Pro tier** adds **friend positions** on the map and realtime
+stats; **Pro+** adds AI animals, edible plant zones and bleeding/fractures. See
+the "Pro / Support" tab in the app.
+
+## What is open source?
+
+The code in this repository is released under the [MIT license](LICENSE). **The
+official app on the Releases page also has closed-source parts** that are not in
+this repository.
+
+| | Open source here | Official app only |
+|---|---|---|
+| Full map, minimap, waypoints, trail | ✅ | |
+| Dino stats, Garage, skin editor (IslePilot) | ✅ | |
+| Voice, realtime position via Npcap | | Free, closed source |
+| Friend positions, realtime stats | | Pro, closed source |
+| AI animals, edible plant zones, bleeding/fractures | | Pro+, closed source |
+
+The open code starts from 1.5.2, the last version before the app gained
+closed-source parts, so some screens differ from today's official app. A build you
+make yourself is called **TheIsle Overlay Open** and keeps its own settings folder.
+Map imagery, game art and 3D models are not under the MIT license, see
+[NOTICE.md](NOTICE.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ▶️ **Install & usage video guide** (Vietnamese):
 
@@ -30,7 +52,7 @@ app.
 
 ![Voice tab: proximity voice over IsleVOIP, device pickers and who is in earshot](docs/screenshot-voip.png)
 
-## Features
+## Features (official app)
 
 - **Circular minimap** pinned to a corner of the game window, click-through so it
   never blocks play. North stays up, with an arrow showing your direction of travel.
@@ -40,10 +62,10 @@ app.
   POI** layer from IslePilot), with place names drawn directly on the map; a
   collapsible layer list and a clear-trail button to declutter mid-session.
   Opening the map by hotkey lands on the map tab.
-- **3 basemap styles**: Vulnona captures (default) or the hand-drawn
-  [IsleMaps](https://www.islemaps.com/) light/dark art — switch in Settings,
-  applies to both the full map and the minimap. The IsleMaps art tracks a newer
-  game build and shows the SE archipelago (Hell's Mouth).
+- **Basemaps**: the official app uses IslePilot imagery (default) or Vulnona. The
+  open code here uses Vulnona (default) or the hand-drawn
+  [IsleMaps](https://www.islemaps.com/) light/dark art. Switch in Settings;
+  applies to both the full map and the minimap.
 - **Waypoints**: right-click to drop, rename/recolor, delete, quick icons
   (💀 death spot, 🏠 nest…); the minimap gets a rim arrow with bearing +
   distance to the nearest one.
@@ -60,10 +82,23 @@ app.
 - **Skin editor**: ten colour zones, a 3D preview of the species you are actually
   playing, colour sets saved **on your own machine**, applied straight to the dino
   in game (the server must have live skins enabled).
-- **Voice (IsleVOIP)** *(Pro)*: proximity voice, private channels by name,
-  push-to-talk, per-person volume — nothing else to install.
+- **Voice (IsleVOIP)** *(free)*: proximity voice, private channels by name,
+  push-to-talk, per-person volume — nothing else to install (if you have the
+  official IsleVOIP app, quit it while using the Voice tab: same Steam account,
+  so the two fight over one voice session).
 - **Friend positions** *(Pro)*: pair both ways with an invite code and see each
-  other on the map while on the same voice server — any species.
+  other on the map while on the same game server — any species, and **you no
+  longer need to share a voice channel** if both sides have packet capture on
+  (see below).
+- **Realtime position via Npcap** *(free, needs [Npcap](https://npcap.com)
+  installed separately)*: the app reads your position straight out of the game's
+  own UDP traffic — passive, read-only, never touches the game process — so a
+  continuously updating position (and friends seeing you) no longer needs a
+  voice channel. Npcap is not bundled (separate license); Settings links to
+  the installer when it is missing.
+- **Realtime HP / hunger / thirst / stamina** *(Pro, same Npcap source)*: read
+  straight off the wire, so they move with every bite instead of waiting for an
+  IslePilot poll every 5-60 seconds.
 - **Global hotkeys** rebindable in-app, bilingual UI, automatic updates.
 
 ## Install
@@ -72,10 +107,9 @@ Download `TheIsle Overlay_x.x.x_x64-setup.exe` from
 [Releases](https://github.com/toantranct/theisle-overlay/releases) and run it.
 On first launch the app downloads the map data (~3 MB) to your machine.
 
-> As of **2.0.0** the source is no longer published here — this repository keeps
-> the code of earlier versions and remains the place releases are published.
-> Installers and automatic updates still come from
-> [Releases](https://github.com/toantranct/theisle-overlay/releases) as before.
+> Download the official app only from the Releases page above. Installers from
+> **2.0.0** on include closed-source parts; the "Source code" archives GitHub
+> attaches contain only this repository.
 
 Requires **Windows 10/11 64-bit**. WebView2 is already present on most Windows 11
 installs; the installer fetches it if missing.
@@ -83,52 +117,61 @@ installs; the installer fetches it if missing.
 > Windows may show a SmartScreen warning because the installer is not
 > code-signed. Click **More info → Run anyway**.
 
-## Connecting "Your Dino" (IslePilot)
+## Connecting "Your Dino" (IsleHub, IslePilot)
 
 The **Dino** tab reads your own dino's stats (growth, health, hunger, thirst,
-stamina, nutrition, Prime progress) from the IslePilot system. Two ways to
-connect:
+stamina, nutrition, Prime progress) from the server's own system: **IsleHub** or
+**IslePilot**. IslePilot servers come in **2 kinds**, so there are **2 ways to
+sign in** — pick the one for the server you play:
 
-**Method 1 — Steam login via IslePilot (recommended):** open the Dino tab →
-click **Steam login** → sign in in the islepilot.eu window that opens; it
-closes itself when done. Do this **once** — no server link needed, it works on
-**every IslePilot server**, and switching servers in game follows automatically.
-This login also unlocks the **Garage (Gacha)** tab and the **server POI** map
-layer. If the window fails to catch the token, open *"Or paste the token
-manually"* and paste the token (or the whole `theisle-overlay://…` link).
+| Server | Sign in with |
+|---|---|
+| Dat Viet 1, Dat Viet 2 and other IsleHub servers | **IsleHub servers box** |
+| IslePilot servers | **Way 1 · Token** |
+| SDVN #1, #2, #3 | **Way 2 · Per server** |
 
-**Method 2 — Legacy: server link + cookie** (only when method 1 does not work;
-the cookie is stored per server, so switching servers means doing it again).
-Open the **"Legacy"** section of the login card, enter the server link and
-click Steam login there; if that still fails, paste the cookie manually:
+**Not sure?** Do Way 1 first; if the Dino tab still cannot see your dino in game,
+add Way 2 for that server. You can use both ways and several servers at once —
+the app follows whichever one sees your dino online and switches by itself when
+you change servers in game.
+
+**IsleHub servers:** Dino tab → **IsleHub servers** box → **Sign in** next to your
+server → sign in with Steam in the server's window. Once per server; stats,
+position, **Garage** and **Skin** update live (about every 5 s).
+
+**Way 1 — Token sign-in (recommended):** Dino tab → **Way 1** box → **Sign in
+with Steam** → sign in inside the islepilot.eu window, which closes itself. Do it
+**once**; it covers every server that takes the token and adds the **Garage**,
+live skin editing, the **server POI** layer and ticks your current mutations in
+the **Mutations** tab. If the window fails to catch the token, open *"Or paste
+the token manually"* and paste the token (or the whole `theisle-overlay://…`
+link).
+
+**Way 2 — Sign in per server (SDVN and servers without the token):** **Way 2**
+box → quick-pick **SDVN #1 / #2 / #3** (or paste another server's IslePilot page
+link: `https://xxx.islepilot.eu`, `https://islepilot.eu/p/server-name` or its own
+domain) → **Sign in with Steam** → sign in with Steam on the server page that
+opens. Once per server. The Garage and Skin still work; stamina needs Npcap +
+Pro. If sign-in fails, open *"Can't sign in? Paste the cookie by hand"*:
 
 1. Open the server page in your browser and sign in with Steam there. Press
    **F12** (or right-click → **Inspect**) and open the **Application** tab
    (Chrome) / **Storage** (Firefox).
 
-   ![Open DevTools and pick the Application tab](docs/guide-dino-1-devtools.png)
+   ![Open DevTools and the Application tab](docs/guide-dino-1-devtools.png)
 
 2. Pick **Cookies** → the server's domain → click the **`islepilot_player`**
    cookie → copy the whole **Value**.
 
    ![Copy the islepilot_player cookie value](docs/guide-dino-2-copy-cookie.jpg)
 
-3. In the app: paste it into the cookie box → click **Verify & save cookie**.
+3. In the app: paste it into the cookie box → **Verify & save cookie**.
 
-   ![Enter the server link, paste the cookie and save](docs/guide-dino-3-paste-app.jpg)
+   ![Enter the server link, paste the cookie and save in the app](docs/guide-dino-3-paste-app.jpg)
 
 If the server runs a **live map**, the app detects it and enables automatic
-position — no manual coordinate copying needed; when the server has the live
-map disabled the option locks itself off.
-
-**Some servers using IslePilot** (examples — any IslePilot-powered server works):
-
-- https://mixi.islepilot.eu
-- https://hoho.islepilot.eu
-- https://sdvn.islepilot.eu
-- https://sdvn2.islepilot.eu
-- https://khunglong.islepilot.eu
-- https://islepilot.eu/p/sbtcisland
+position — no manual coordinate copying needed; when the server has the live map
+disabled the option locks itself off.
 
 ## How light is it?
 
@@ -156,8 +199,10 @@ when new data arrives.
 1. **Game display mode**: no out-of-process overlay can draw over **Exclusive
    Fullscreen** — a Windows limitation. Use **Windowed** or **Borderless
    Fullscreen**. The app reads your game config and warns you if the mode is wrong.
-2. **Position does not update by itself**: you press `Tab` → **Asset Location** in
-   game whenever you want a position update. This is *deliberate* — see the
+2. **A pasted position does not update by itself**: you press `Tab` →
+   **Asset Location** in game whenever you want an update (always works, no
+   sign-in). Two free ways update it continuously: the voice feed while
+   in a channel, or packet capture (Npcap) with no channel needed — see the
    anti-cheat section below.
 3. **Heading needs two coordinate copies** at least 20 m apart; samples older than
    10 minutes expire so the arrow never points the wrong way.
@@ -185,23 +230,31 @@ when new data arrives.
 
 ## Anti-cheat safety
 
-The game runs kernel-level Easy Anti-Cheat. This app is safe because it
-**never touches the game process**:
+The game runs kernel-level Easy Anti-Cheat. The app is designed to **stay out of the
+game process**. It is a third-party tool and is not certified by Easy Anti-Cheat or
+the game's developer.
 
-- Position comes only from the **clipboard**, when you press Tab → "Asset
-  Location" in game yourself — the app just reads back what the game
-  voluntarily hands over.
-- Hotkeys use `RegisterHotKey` (Windows' cooperative API), **not** a keyboard
-  hook.
-- Dino stats / Garage / 3D models come over **HTTPS from the IslePilot system**
-  (the islepilot.eu API or the server's own website) — again, nothing to do
-  with the game process.
-- Never: reading game memory, DLL injection, DirectX hooks, synthetic input,
-  packet capture, auto-copying coordinates on a timer, or sharing positions
-  between players.
+**The open-source code in this repository:**
 
-CI greps for any forbidden API call site (`scripts/check-forbidden-apis.ps1`).
-The allowed-call list lives at the top of `src-tauri/src/win/mod.rs`.
+- Position comes from the **clipboard**, when you press Tab → "Asset Location" in
+  game yourself, or from the server's live map if the server has one.
+- Hotkeys use `RegisterHotKey` (Windows' cooperative API), **not** a keyboard hook.
+- Dino stats, Garage and 3D models come over **HTTPS from the IslePilot system**.
+- It does not read game memory, inject DLLs, hook DirectX, send synthetic input or
+  capture network packets.
+
+**The official app adds** (since 2.1.0, optional, needs
+[Npcap](https://npcap.com) installed separately):
+
+- **Passive reading of the game's UDP traffic** for your own position and stats.
+  Pro+ also reads AI animals and plants around you. The app does not show other
+  players' positions from this traffic; friend positions appear only when both
+  sides have agreed to pair.
+- It does not modify, inject or spoof packets, and opens no handle into the game
+  process.
+
+CI rejects forbidden API calls (`scripts/check-forbidden-apis.ps1`). The full list
+is at the top of `src-tauri/src/win/mod.rs`.
 
 ## Development
 
@@ -227,8 +280,8 @@ cargo run --bin verify_data --features devtools -- --source islemaps-dark
 cargo test -p theisle-overlay --lib -- --ignored parse_real_cache
 ```
 
-Note: `.cargo/config.toml` moves the `target-dir` outside the OneDrive-synced
-folder.
+A build you make yourself sends no usage data and does not update itself. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
@@ -241,6 +294,9 @@ your machine, not a redistribution.
   animal spawn points: [islemaps.com](https://www.islemaps.com/) (Pont & Emeara).
 - POIs: [myislemap.com](https://myislemap.com/), VulnonaMAP, wiredredman's
   Steam guide.
+- Parts of the official app's packet decoder (not in this repository) are ported from
+  [IsleLiveMap](https://github.com/klong-dev/IsleLiveMap) 1.4.3 (© 2026 klong-dev,
+  MIT).
 
 Unaffiliated with Afterthought LLC.
 
@@ -249,15 +305,18 @@ Unaffiliated with Afterthought LLC.
 Developed by **Trần Quốc Toản**.
 
 - 📧 Email: toantranct1@gmail.com
-- 💬 Facebook: https://www.facebook.com/satann247/
 - 🐛 Bugs / suggestions: [GitHub Issues](https://github.com/toantranct/theisle-overlay/issues)
 
-The core map features are free; the realtime set (live position, friend
-position sharing, the Voice tab) is part of the paid Pro tier — the position
-relay and realtime infrastructure are paid for by the author. See the
-"Pro / Support" tab in the app. If you find it useful, you can also buy the
-author a coffee:
+In the official app the map, voice and realtime position are free. Friend positions
+and realtime stats are part of the paid Pro tier, which helps cover server costs; see
+the "Pro / Support" tab in the app for prices. If you find it useful, you can also buy
+the author a coffee:
 
 <img src="docs/qr_donate.png" alt="VietQR — Techcombank 8866886767 TRAN QUOC TOAN" width="280">
 
 **Techcombank · 8866886767 · TRAN QUOC TOAN**
+
+## License
+
+Source code: [MIT](LICENSE) © 2026 Trần Quốc Toản. Images, map data, the name and the
+logo are not covered, see [NOTICE.md](NOTICE.md).

@@ -2,6 +2,7 @@
   "name": "theisle-overlay-api",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",

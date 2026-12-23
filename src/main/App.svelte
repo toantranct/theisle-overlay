@@ -108,7 +108,12 @@
   let updating = $state(false);
   let pendingUpdate: import("@tauri-apps/plugin-updater").Update | null = null;
 
+  // Off in self-built copies: the update feed carries the official app, which
+  // has closed-source parts, and would replace the build you just made.
+  const UPDATES_ENABLED = import.meta.env.VITE_ENABLE_UPDATER === "1";
+
   async function checkForUpdate() {
+    if (!UPDATES_ENABLED) return;
     try {
       const { check } = await import("@tauri-apps/plugin-updater");
       const update = await check();

@@ -4,19 +4,21 @@
 //! lives outside any OneDrive-synced folder:
 //!
 //! ```text
-//! %APPDATA%\TheIsleOverlay\        settings, waypoints, trails  (small -> roaming)
-//! %LOCALAPPDATA%\TheIsleOverlay\   basemap images, download cache, generated POI data
+//! %APPDATA%\TheIsleOverlayOpen\        settings, waypoints, trails  (small -> roaming)
+//! %LOCALAPPDATA%\TheIsleOverlayOpen\   basemap images, download cache, generated POI data
 //! ```
 //!
-//! Paths and file formats are IDENTICAL to the original Python app so an
-//! existing user's settings, waypoints, trails, and downloaded basemap carry
-//! over with zero migration.
+//! The folder is separate from the official app's `TheIsleOverlay`; the file
+//! formats are the ones versions up to 1.5.2 used.
 
 use std::path::PathBuf;
 
 use serde_json::{json, Value};
 
-pub const APP_DIR_NAME: &str = "TheIsleOverlay";
+/// Not "TheIsleOverlay": that folder belongs to the official app, which is
+/// several versions ahead. A self-built copy must never rewrite its settings.
+/// Keep in step with the asset-protocol scope in tauri.conf.json.
+pub const APP_DIR_NAME: &str = "TheIsleOverlayOpen";
 pub const GAME_PROCESS_NAME: &str = "TheIsleClient-Win64-Shipping.exe";
 
 fn env_dir(var: &str) -> PathBuf {

@@ -1,8 +1,11 @@
 [package]
 name = "theisle-overlay"
-version = "1.5.2"
+version = "1.6.0"
 description = "Map overlay for The Isle: Evrima (Gateway)"
 edition = "2021"
+license = "MIT"
+repository = "https://github.com/toantranct/theisle-overlay"
+publish = false
 default-run = "theisle-overlay"
 
 [workspace]

@@ -4,6 +4,28 @@ Mọi thay đổi đáng chú ý của TheIsle Overlay được ghi tại đây,
 [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/) và đánh số phiên bản
 [SemVer](https://semver.org/lang/vi/). Mã trong ngoặc là commit tương ứng.
 
+> Đây là lịch sử của **mã nguồn mở** trong kho này. App chính thức (2.0.0 trở lên) ghi
+> thay đổi ở mục [Releases](https://github.com/toantranct/theisle-overlay/releases).
+
+## [1.6.0] — chưa phát hành
+
+### Thêm
+
+- Mã nguồn phát hành theo giấy phép **MIT**, kèm `NOTICE.md` (những gì không thuộc giấy
+  phép), `CONTRIBUTING.md` và CI chạy kiểm tra cho mọi pull request.
+
+### Thay đổi
+
+- Bản tự build tên là **TheIsle Overlay Open**, dùng thư mục cài đặt riêng
+  (`TheIsleOverlayOpen`) và không tự cập nhật, nên không ghi đè cài đặt hay bị thay bằng
+  app chính thức.
+- Bỏ `.cargo/config.toml` vì trỏ tới đường dẫn riêng trên máy tác giả.
+
+### Sửa
+
+- **Đường đã đi không vẽ khi di chuyển từng bước ngắn**: khoảng cách được đo từ lần lấy vị
+  trí gần nhất thay vì từ điểm đã vẽ gần nhất, nên các bước dưới 5 m không bao giờ cộng dồn.
+
 ## [1.5.2] — 2026-08-25
 
 ### Thay đổi

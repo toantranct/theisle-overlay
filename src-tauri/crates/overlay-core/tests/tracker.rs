@@ -47,6 +47,21 @@ fn small_move_updates_position_without_new_node() {
 }
 
 #[test]
+fn small_moves_accumulate_relative_to_the_last_plotted_node() {
+    let mut t = tracker();
+    t.add_sample(0.0, 0.0, 0.0, 0.0);
+    // Each 2 m step alone is below min_node_m (5 m). The trail must still grow
+    // once the distance from the last plotted node crosses the threshold.
+    let out1 = t.add_sample(200.0, 0.0, 0.0, 1.0);
+    assert!(!out1.trail_changed, "2 m alone must not plot yet");
+    let out2 = t.add_sample(400.0, 0.0, 0.0, 2.0);
+    assert!(!out2.trail_changed, "4 m from the last node still not enough");
+    let out3 = t.add_sample(600.0, 0.0, 0.0, 3.0);
+    assert!(out3.trail_changed, "6 m from the last node must plot");
+    assert_eq!(t.segments, vec![vec![(0.0, 0.0), (600.0, 0.0)]]);
+}
+
+#[test]
 fn normal_move_appends_node_to_current_segment() {
     let mut t = tracker();
     t.add_sample(0.0, 0.0, 0.0, 0.0);

@@ -47,7 +47,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
         .clone();
     TrayIconBuilder::with_id("main")
         .icon(icon)
-        .tooltip("TheIsle Overlay")
+        .tooltip("TheIsle Overlay Open")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {

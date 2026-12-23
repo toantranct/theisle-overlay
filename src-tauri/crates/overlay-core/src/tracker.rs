@@ -80,6 +80,11 @@ pub struct PositionTracker {
     config: TrailConfig,
     pub current: Option<Sample>,
     pub previous: Option<Sample>,
+    /// World cm of the last point actually plotted into `segments`. Distinct
+    /// from `current`: a live-map feed can deliver samples only a few metres
+    /// apart, each below `min_node_m`. Measuring against the last RAW sample
+    /// would reset the distance every time and the trail would never grow.
+    last_node: Option<(f64, f64)>,
     /// Trail polylines in world cm; a new inner Vec starts after each break.
     pub segments: Vec<Vec<(f64, f64)>>,
 }
@@ -91,6 +96,7 @@ impl PositionTracker {
             config,
             current: None,
             previous: None,
+            last_node: None,
             segments: Vec::new(),
         }
     }
@@ -102,8 +108,8 @@ impl PositionTracker {
         let mut outcome = SampleOutcome::default();
 
         if let Some(current) = self.current {
-            let moved = distance_m(current.x, current.y, x, y);
-            if moved < REFRESH_EPSILON_M {
+            let moved_since_sample = distance_m(current.x, current.y, x, y);
+            if moved_since_sample < REFRESH_EPSILON_M {
                 // Re-copied the same spot: refresh the timestamp only.
                 self.current = Some(sample);
                 outcome.refreshed_only = true;
@@ -111,7 +117,7 @@ impl PositionTracker {
             }
 
             let gap_s = now_s - current.at_s;
-            if gap_s > self.config.break_after_s || moved > self.config.break_after_m {
+            if gap_s > self.config.break_after_s || moved_since_sample > self.config.break_after_m {
                 // Break the segment and start the new one AT this point — if
                 // we waited for the next sample, the first point of the new
                 // leg would be lost.
@@ -119,9 +125,13 @@ impl PositionTracker {
                 self.append_node(x, y);
                 outcome.broke_segment = true;
                 outcome.trail_changed = true;
-            } else if moved >= self.config.min_node_m {
-                self.append_node(x, y);
-                outcome.trail_changed = true;
+            } else {
+                let moved_since_node =
+                    self.last_node.map_or(f64::INFINITY, |(nx, ny)| distance_m(nx, ny, x, y));
+                if moved_since_node >= self.config.min_node_m {
+                    self.append_node(x, y);
+                    outcome.trail_changed = true;
+                }
             }
         } else {
             self.start_new_segment();
@@ -147,10 +157,12 @@ impl PositionTracker {
             self.segments.push(Vec::new());
         }
         self.segments.last_mut().unwrap().push((x, y));
+        self.last_node = Some((x, y));
     }
 
     pub fn clear_trail(&mut self) {
         self.segments = vec![Vec::new()];
+        self.last_node = None;
     }
 
     pub fn config(&self) -> &TrailConfig {

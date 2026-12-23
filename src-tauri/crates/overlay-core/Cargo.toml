@@ -2,6 +2,8 @@
 name = "overlay-core"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+repository = "https://github.com/toantranct/theisle-overlay"
 description = "Pure coordinate/tracking logic for The Isle overlay. No I/O, no OS calls."
 
 [dependencies]
